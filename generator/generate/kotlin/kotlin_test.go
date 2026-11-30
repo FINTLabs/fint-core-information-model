@@ -20,7 +20,7 @@ var (
 func golden(t *testing.T) (*metamodel.Document, map[string]string) {
 	t.Helper()
 	goldenOnce.Do(func() {
-		goldenDoc, goldenErr = metamodel.Load("../../testdata/golden/v4.1.0/metamodel.json")
+		goldenDoc, goldenErr = metamodel.Load("../../testdata/golden/programomrade-fag-f33dfb9e/metamodel.json")
 		if goldenErr != nil {
 			return
 		}
