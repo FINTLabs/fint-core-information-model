@@ -46,13 +46,6 @@ data class Programomrade(
         )
         override val relations = listOf(
             FintRelation(
-                name = "fag",
-                target = Fag::class,
-                targetPath = "utdanning/timeplan/fag",
-                multiplicity = FintMultiplicity.ZERO_OR_MORE,
-                bidirectional = Bidirectional(inverseName = "programomrade", isSource = true, inverseMultiplicity = FintMultiplicity.ZERO_OR_MORE),
-            ),
-            FintRelation(
                 name = "trinn",
                 target = Arstrinn::class,
                 targetPath = "utdanning/utdanningsprogram/arstrinn",
@@ -77,6 +70,13 @@ data class Programomrade(
                 target = Vigoreferanse::class,
                 targetPath = null,
                 multiplicity = FintMultiplicity.ZERO_OR_ONE,
+            ),
+            FintRelation(
+                name = "fag",
+                target = Fag::class,
+                targetPath = "utdanning/timeplan/fag",
+                multiplicity = FintMultiplicity.ZERO_OR_MORE,
+                bidirectional = Bidirectional(inverseName = "programomrade", isSource = false, inverseMultiplicity = FintMultiplicity.ZERO_OR_MORE),
             ),
             FintRelation(
                 name = "gruppemedlemskap",

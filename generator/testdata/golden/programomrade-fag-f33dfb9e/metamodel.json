@@ -1,7 +1,8 @@
 {
   "schemaVersion": "1.2",
-  "fintVersion": "v4.1.0",
-  "generatedAt": "2026-11-16T09:18:15Z",
+  "fintVersion": "programomrade-fag-f33dfb9e",
+  "generatedAt": "2026-11-30T06:43:18Z",
+  "sourceCommit": "f33dfb9e704d3fd31429e8c74f34ea4cbb5b88ac",
   "components": [
     {
       "name": "arkiv-kodeverk",
@@ -12570,6 +12571,19 @@
           ],
           "relations": [
             {
+              "name": "programomrade",
+              "target": "utdanning-utdanningsprogram:Programomrade",
+              "multiplicity": "0..*",
+              "multiplicityKind": "ZERO_OR_MORE",
+              "bidirectional": {
+                "isSource": true,
+                "inverseName": "fag"
+              },
+              "deprecated": false,
+              "inherited": false,
+              "from": "utdanning-timeplan:Fag"
+            },
+            {
               "name": "grepreferanse",
               "target": "utdanning-kodeverk:Grepreferanse",
               "multiplicity": "0..1",
@@ -12605,19 +12619,6 @@
             {
               "name": "tilrettelegging",
               "target": "utdanning-elev:Elevtilrettelegging",
-              "multiplicity": "0..*",
-              "multiplicityKind": "ZERO_OR_MORE",
-              "bidirectional": {
-                "isSource": false,
-                "inverseName": "fag"
-              },
-              "deprecated": false,
-              "inherited": false,
-              "from": "utdanning-timeplan:Fag"
-            },
-            {
-              "name": "programomrade",
-              "target": "utdanning-utdanningsprogram:Programomrade",
               "multiplicity": "0..*",
               "multiplicityKind": "ZERO_OR_MORE",
               "bidirectional": {
@@ -13329,19 +13330,6 @@
           ],
           "relations": [
             {
-              "name": "fag",
-              "target": "utdanning-timeplan:Fag",
-              "multiplicity": "0..*",
-              "multiplicityKind": "ZERO_OR_MORE",
-              "bidirectional": {
-                "isSource": true,
-                "inverseName": "programomrade"
-              },
-              "deprecated": false,
-              "inherited": false,
-              "from": "utdanning-utdanningsprogram:Programomrade"
-            },
-            {
               "name": "trinn",
               "target": "utdanning-utdanningsprogram:Arstrinn",
               "multiplicity": "0..*",
@@ -13383,6 +13371,19 @@
               "multiplicity": "0..1",
               "multiplicityKind": "ZERO_OR_ONE",
               "bidirectional": null,
+              "deprecated": false,
+              "inherited": false,
+              "from": "utdanning-utdanningsprogram:Programomrade"
+            },
+            {
+              "name": "fag",
+              "target": "utdanning-timeplan:Fag",
+              "multiplicity": "0..*",
+              "multiplicityKind": "ZERO_OR_MORE",
+              "bidirectional": {
+                "isSource": false,
+                "inverseName": "programomrade"
+              },
               "deprecated": false,
               "inherited": false,
               "from": "utdanning-utdanningsprogram:Programomrade"
