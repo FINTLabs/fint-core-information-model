@@ -254,6 +254,9 @@ func TestFiles_RegistryListsEveryConcreteType(t *testing.T) {
 	if !strings.Contains(registry, "object FintModel {") || !strings.Contains(registry, "fun byPath(domainName: String, packageName: String, resourceName: String)") {
 		t.Fatalf("registry missing FintModel object")
 	}
+	if !strings.Contains(registry, "fun byPath(ref: FintResourceRef): FintResourceMetadata?") {
+		t.Fatalf("registry missing byPath for a FintResourceRef")
+	}
 	if !strings.Contains(registry, "val paths: Set<String> by lazy") {
 		t.Fatalf("registry missing the paths set")
 	}

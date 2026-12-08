@@ -28,6 +28,27 @@ class FintModelTest {
     }
 
     @Test
+    fun `byPath resolves a resource from its ref`() {
+        assertSame(Elev.Metadata, FintModel.byPath(FintResourceRef("utdanning", "elev", "elev")))
+    }
+
+    @Test
+    fun `byPath with a ref ignores case`() {
+        assertSame(Elev.Metadata, FintModel.byPath(FintResourceRef("Utdanning", "Elev", "Elev")))
+    }
+
+    @Test
+    fun `byPath returns null for a ref that the model does not serve`() {
+        assertNull(FintModel.byPath(FintResourceRef("utdanning", "elev", "finnesikke")))
+    }
+
+    @Test
+    fun `every served resource resolves through byPath with its ref`() {
+        assertTrue(FintModel.served.isNotEmpty())
+        FintModel.served.forEach { assertSame(it.metadata, FintModel.byPath(it.ref), it.path) }
+    }
+
+    @Test
     fun `every three-segment resource path round-trips through byPath`() {
         assertTrue(FintModel.resources.isNotEmpty())
         FintModel.resources.forEach { meta ->
