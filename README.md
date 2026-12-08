@@ -71,7 +71,8 @@ The essentials:
 - **Metadata companions** on every concrete type (`ref`, `attributes`;
   resources add `path`, `name`, `isCommon`, `idFields`, `relations`),
   plus the generated `FintModel` registry:
-  `byPath(domainName, packageName, resourceName)` answers REST routing;
+  `byPath(domainName, packageName, resourceName)` answers REST routing,
+  and `byPath(ref)` does the same for a `FintResourceRef`;
   relations are walked via `relation.targetMetadata`.
 - **Common resources have no path.** `felles:Person` is served under
   the domain and package of whoever links to it, so it reports

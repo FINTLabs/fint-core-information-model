@@ -545,6 +545,15 @@ object FintModel {
         refIndex["$domainName/$packageName/$resourceName".lowercase()]
             ?: commonIndex[resourceName.lowercase()]
 
+    /**
+     * Finds the resource that [ref] identifies. Returns null when no such
+     * resource exists. Case does not matter.
+     *
+     * This is the same lookup as [byPath] with the three parts of the ref.
+     */
+    fun byPath(ref: FintResourceRef): FintResourceMetadata? =
+        byPath(ref.domainName, ref.packageName, ref.resourceName)
+
     /** Metadata for [type], or null when it is not a type from the model. */
     fun byType(type: KClass<*>): FintTypeMetadata? = typeIndex[type]
 
@@ -617,7 +626,7 @@ object FintModel {
             FintServedResource(
                 path = path,
                 ref = ref,
-                metadata = checkNotNull(byPath(ref.domainName, ref.packageName, ref.resourceName)) {
+                metadata = checkNotNull(byPath(ref)) {
                     "Served path $path has no resource in the model"
                 },
             )
