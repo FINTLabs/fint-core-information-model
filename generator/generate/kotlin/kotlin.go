@@ -826,15 +826,37 @@ private fun domainAndPackageOf(path: String): String? {
  * resource reached through a known context with [FintResourceMetadata.refIn],
  * or from a served path with [FintModel.refOf].
  *
+ * Build one from three names with [of]. The constructor is internal, so code
+ * outside this library cannot make a ref with names that are not lower case.
+ *
  * @property domainName the first segment, "utdanning" in "utdanning/elev/elev"
  * @property packageName the second segment, "elev"
  * @property resourceName the last segment, "elev"
  */
-data class FintResourceRef(
+@ConsistentCopyVisibility
+data class FintResourceRef internal constructor(
     val domainName: String,
     val packageName: String,
     val resourceName: String,
-)
+) {
+    companion object {
+        /**
+         * Makes a ref from names as they come in a path, a contract or an
+         * event. It removes the whitespace around each name and makes each
+         * name lower case. Two spellings of the same resource then give
+         * equal refs, so a ref is safe as a key.
+         *
+         * It does not check that the model serves the resource. Use
+         * [FintModel.byPath] for that check.
+         */
+        fun of(domainName: String, packageName: String, resourceName: String): FintResourceRef =
+            FintResourceRef(
+                domainName.trim().lowercase(),
+                packageName.trim().lowercase(),
+                resourceName.trim().lowercase(),
+            )
+    }
+}
 `,
 		dir + "/FintServedResource.kt": "package " + pkg + `
 

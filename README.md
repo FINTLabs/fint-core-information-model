@@ -57,7 +57,7 @@ mappe.removeSelfLinks()
 
 val relation = Elev.relations.first { it.name == "person" }
 relation.targetName
-relation.targetIn(FintResourceRef("utdanning", "elev", "elev"))
+relation.targetIn(FintResourceRef.of("utdanning", "elev", "elev"))
 // FintResourceRef("utdanning", "elev", "person")
 relation.resolveLink("person/fodselsnummer/ABC%2FDEF")
 // Link(idField = "fodselsnummer", idValue = "ABC%2FDEF")
@@ -107,6 +107,10 @@ The essentials:
   formed: a target outside the model, a resource served inside another
   one, or a path that is not three segments (`felles/kodeverk/iso/*`,
   which `byPath` cannot address either).
+- **`FintResourceRef.of` makes a ref from three names.** It removes
+  the whitespace around each name and makes each name lower case, so
+  two spellings of the same resource give equal refs. The constructor
+  is internal. Code outside the library uses `of`.
 - **Identity reads both ways.** `identifikatorverdi(field)` gives the
   value held by a field; `idFor(value)` gives back the field and the
   value for a value you already hold, matched exactly, first id field

@@ -245,6 +245,20 @@ func TestFiles_NestedWalkOnPersonalmappe(t *testing.T) {
 	}
 }
 
+func TestFiles_ResourceRefIsMadeWithOf(t *testing.T) {
+	_, files := golden(t)
+	ref, ok := files["no/novari/fint/core/model/FintResourceRef.kt"]
+	if !ok {
+		t.Fatalf("missing FintResourceRef.kt")
+	}
+	if !strings.Contains(ref, "@ConsistentCopyVisibility\ndata class FintResourceRef internal constructor(") {
+		t.Fatalf("FintResourceRef must have an internal constructor and an internal copy")
+	}
+	if !strings.Contains(ref, "fun of(domainName: String, packageName: String, resourceName: String): FintResourceRef") {
+		t.Fatalf("FintResourceRef missing of")
+	}
+}
+
 func TestFiles_RegistryListsEveryConcreteType(t *testing.T) {
 	doc, files := golden(t)
 	registry, ok := files["no/novari/fint/core/model/FintModel.kt"]
