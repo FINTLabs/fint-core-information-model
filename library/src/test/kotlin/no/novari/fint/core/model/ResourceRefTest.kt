@@ -6,6 +6,7 @@ import no.novari.fint.core.model.felles.kodeverk.iso.Landkode
 import no.novari.fint.core.model.utdanning.elev.Elev
 import no.novari.fint.core.model.utdanning.elev.Elevforhold
 import no.novari.fint.core.model.utdanning.timeplan.Fag
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -125,5 +126,59 @@ class ResourceRefTest {
 
         assertTrue(agreed > 400)
         assertTrue(collapsed > 0)
+    }
+
+    @Test
+    fun `of keeps names that are lower case`() {
+        val ref = FintResourceRef.of("utdanning", "elev", "elevforhold")
+
+        assertEquals("utdanning", ref.domainName)
+        assertEquals("elev", ref.packageName)
+        assertEquals("elevforhold", ref.resourceName)
+    }
+
+    @Test
+    fun `of makes each name lower case`() {
+        val ref = FintResourceRef.of("Utdanning", "ELEV", "ElevForhold")
+
+        assertEquals(FintResourceRef("utdanning", "elev", "elevforhold"), ref)
+    }
+
+    @Test
+    fun `of removes the whitespace around each name`() {
+        val ref = FintResourceRef.of(" utdanning", "elev ", "\televforhold\n")
+
+        assertEquals(FintResourceRef("utdanning", "elev", "elevforhold"), ref)
+    }
+
+    @Test
+    fun `two spellings of the same resource are the same key`() {
+        val byRef = mapOf(FintResourceRef.of("utdanning", "elev", "elev") to "found")
+
+        assertEquals("found", byRef[FintResourceRef.of("UTDANNING", " Elev ", "ELEV")])
+    }
+
+    @Test
+    fun `a ref from of is equal to the ref that the model has for the path`() {
+        assertEquals(FintModel.refOf("utdanning/elev/elev"), FintResourceRef.of("Utdanning", "Elev", "Elev"))
+    }
+
+    @Test
+    fun `of does not check that the model serves the resource`() {
+        val ref = FintResourceRef.of("Finnes", "Ikke", "Her")
+
+        assertEquals(FintResourceRef("finnes", "ikke", "her"), ref)
+        assertNull(FintModel.byPath(ref))
+    }
+
+    @Test
+    fun `the lower case of of does not depend on the default locale`() {
+        val default = Locale.getDefault()
+        Locale.setDefault(Locale.forLanguageTag("tr-TR"))
+        try {
+            assertEquals(FintResourceRef("arkiv", "noark", "sak"), FintResourceRef.of("ARKIV", "NOARK", "SAK"))
+        } finally {
+            Locale.setDefault(default)
+        }
     }
 }
